@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMEGA-CORE | Local Intelligence System</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#050505] text-slate-200 min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <!-- Background Decoration -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-900/20 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-900/20 blur-[120px] rounded-full"></div>
+    </div>
+
+    <main class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-4 grid-rows-auto gap-4">
+        
+        <!-- Header Bento Box -->
+        <div class="md:col-span-3 bento-card p-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">OMEGA-CORE V4</h1>
+                <p class="text-slate-400 text-sm">Procesamiento Neural Local | Sin API</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="flex flex-col items-end">
+                    <span class="text-xs text-emerald-400 font-mono tracking-tighter uppercase">Latencia</span>
+                    <span class="font-mono text-xl">0.002ms</span>
+                </div>
+                <div id="status-indicator" class="w-3 h-3 bg-emerald-500 rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+
+        <!-- Stats Box -->
+        <div class="md:col-span-1 bento-card p-6 flex flex-col justify-center">
+            <span class="text-slate-500 text-xs uppercase font-bold tracking-widest">Base de Comandos</span>
+            <span class="text-4xl font-black text-white tracking-tighter">+2.4B</span>
+            <p class="text-[10px] text-slate-400">Puntos de datos indexados</p>
+        </div>
+
+        <!-- Sidebar / Logs -->
+        <div class="hidden md:flex md:col-span-1 flex-col gap-4">
+            <div class="bento-card p-4 flex-1 overflow-hidden">
+                <h3 class="text-xs font-bold mb-4 text-blue-400 uppercase tracking-widest">Logs de Sistema</h3>
+                <div id="system-logs" class="text-[10px] font-mono space-y-2 opacity-60">
+                    <div>[SYS] Núcleo inicializado...</div>
+                    <div>[MEM] Carga de base de datos OK...</div>
+                </div>
+            </div>
+            <div class="bento-card p-4 h-32 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-12 h-12 text-slate-700"></i>
+            </div>
+        </div>
+
+        <!-- Chat Main Area -->
+        <div class="md:col-span-3 bento-card h-[600px] flex flex-col relative overflow-hidden">
+            <div id="chat-container" class="flex-1 overflow-y-auto p-6 space-y-4 scroll-smooth">
+                <!-- Messages will appear here -->
+                <div class="message-ai max-w-[80%]">
+                    Hola. Soy OMEGA-CORE. Mi base de datos local está lista para procesar cualquier comando sin conexión. ¿En qué puedo asistirte?
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-white/5 border-t border-white/10 flex gap-2 items-center">
+                <input type="text" id="user-input" placeholder="Escribe un comando o pregunta..." 
+                    class="flex-1 bg-transparent border-none outline-none text-white px-2 py-2 placeholder:text-slate-600">
+                <button id="send-btn" class="p-2 bg-blue-600 hover:bg-blue-500 rounded-lg transition-all active:scale-95 group">
+                    <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="brain-data.js"></script>
+    <script src="forge-core.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
